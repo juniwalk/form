@@ -1,3 +1,6 @@
-vendor
+node_modules/
+vendor/
+
 composer.lock
+pnpm-lock.yaml
 version.json
