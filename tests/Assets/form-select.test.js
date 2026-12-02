@@ -13,11 +13,11 @@ function setupSelect(t, html, globals = {}, url) {
 			instances.push(this);
 		}
 	}
-	return {...setup(t, 'FormSelectExtension.js', html, {TomSelect, ...globals}, url), instances};
+	return {...setup(t, 'form-select.js', html, {TomSelect, ...globals}, url), instances};
 }
 
 test('skips missing TomSelect and custom selects, attaching snippet controls only once', (t) => {
-	const missing = setup(t, 'FormSelectExtension.js', '<select></select>');
+	const missing = setup(t, 'form-select.js', '<select></select>');
 	assert.equal(missing.document.querySelector('select').tomselect, undefined);
 	const {document, update, instances} = setupSelect(t, `
 		<select></select><select class="custom-select"></select>

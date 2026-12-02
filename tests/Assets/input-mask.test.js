@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '../../assets/InputMaskExtention.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../../assets/input-mask.js'), 'utf8');
 
 function input(mask, value = '', reverse = false) {
 	const listeners = [];

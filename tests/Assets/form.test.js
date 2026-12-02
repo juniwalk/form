@@ -3,7 +3,7 @@ const test = require('node:test');
 const {setup} = require('./helpers');
 
 function setupForm(t, html = '', validateControl = () => true) {
-	return setup(t, 'FormExtension.js', html, {Nette: {validateControl}});
+	return setup(t, 'form.js', html, {Nette: {validateControl}});
 }
 
 test('shows server and Nette validation errors and clears them on input', (t) => {

@@ -8,7 +8,7 @@ test('reports missing editor dependencies without attaching snippet handlers', (
 		[{jQuery: {}, $: {fn: {}}}, 'Missing Summernote component'],
 	]) {
 		const messages = [];
-		const {document, update} = setup(t, 'FormTextareaExtension.js', '', {
+		const {document, update} = setup(t, 'form-summernote.js', '', {
 			...globals, console: {log: (message) => messages.push(message)},
 		});
 		update(document);
@@ -22,7 +22,7 @@ test('initializes Summernote on document and updated snippets with editor option
 		return {summernote: (options) => calls.push({selector, root, options})};
 	}
 	$.fn = {summernote() {}};
-	const {document, update} = setup(t, 'FormTextareaExtension.js', '', {jQuery: $, $});
+	const {document, update} = setup(t, 'form-summernote.js', '', {jQuery: $, $});
 	const snippet = document.createElement('section');
 	update(snippet);
 	assert.equal(calls.length, 2);

@@ -3,7 +3,7 @@ const test = require('node:test');
 const {setup} = require('./helpers');
 
 test('tracks changed form values, reverting values, and submission baselines', (t) => {
-	const {window, document} = setup(t, 'FormDirtyExtension.js', `
+	const {window, document} = setup(t, 'form-dirty.js', `
 		<form data-check-dirty="true"><input name="title" value="Initial"></form>
 		<form><input name="ignored"></form>
 	`);
@@ -32,7 +32,7 @@ test('tracks changed form values, reverting values, and submission baselines', (
 test('blocks closing dirty modals until confirmed and preserves clean modal closing', (t) => {
 	let confirmed = false;
 	let confirmations = 0;
-	const {window, document} = setup(t, 'FormDirtyExtension.js', `
+	const {window, document} = setup(t, 'form-dirty.js', `
 		<div class="modal"><form data-check-dirty="true"><input name="title"></form></div>
 	`, {confirm: () => { confirmations++; return confirmed; }});
 	const modal = document.querySelector('.modal');
@@ -51,7 +51,7 @@ test('blocks closing dirty modals until confirmed and preserves clean modal clos
 });
 
 test('attaches dirty tracking to forms loaded in snippets', (t) => {
-	const {window, document, update, extension} = setup(t, 'FormDirtyExtension.js');
+	const {window, document, update, extension} = setup(t, 'form-dirty.js');
 	const snippet = document.createElement('section');
 	snippet.innerHTML = '<form data-check-dirty="true"><input type="checkbox" name="enabled"></form>';
 	document.body.append(snippet);

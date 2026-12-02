@@ -3,7 +3,7 @@ const test = require('node:test');
 const {setupIntegration} = require('./helpers');
 
 test('real Nette validation marks Tom Select invalid and editing clears the error', (t) => {
-	const {window, document} = setupIntegration(t, ['FormSelectExtension.js', 'FormExtension.js'], `
+	const {window, document} = setupIntegration(t, ['form-select.js', 'form.js'], `
 		<form><select name="category" data-nette-rules='[{"op":":filled","msg":"Choose a category"}]'>
 			<option value=""></option><option value="books">Books</option>
 		</select></form>
@@ -23,7 +23,7 @@ test('real Nette validation marks Tom Select invalid and editing clears the erro
 
 test('Tom Select changes and clear buttons update the underlying form and dirty tracking', (t) => {
 	const {window, document} = setupIntegration(t, [
-		'FormSelectExtension.js', 'FormExtension.js', 'FormDirtyExtension.js',
+		'form-select.js', 'form.js', 'form-dirty.js',
 	], `
 		<form data-check-dirty="true"><div class="form-group">
 			<select name="category" data-toggle="clear">
@@ -50,7 +50,7 @@ test('Tom Select changes and clear buttons update the underlying form and dirty 
 
 test('real Naja snippet replacement initializes selects, masks, validation and dirty tracking', async (t) => {
 	const {window, document, naja} = setupIntegration(t, [
-		'FormSelectExtension.js', 'InputMaskExtention.js', 'FormExtension.js', 'FormDirtyExtension.js',
+		'form-select.js', 'input-mask.js', 'form.js', 'form-dirty.js',
 	], '<section id="snippet-form"></section>');
 	await naja.snippetHandler.updateSnippets({
 		'snippet-form': `<form data-check-dirty="true">
@@ -71,7 +71,7 @@ test('real Naja snippet replacement initializes selects, masks, validation and d
 });
 
 test('Tom Select loads paginated options through real Naja requests', {timeout: 5000}, async (t) => {
-	const {window, document, naja} = setupIntegration(t, ['FormSelectExtension.js', 'FormExtension.js'], `
+	const {window, document, naja} = setupIntegration(t, ['form-select.js', 'form.js'], `
 		<form data-form-name="filter"><select name="category" data-search="/search"></select></form>
 	`, 'https://example.test/?filter-category=books&unrelated=ignored');
 	const requests = [];
@@ -108,7 +108,7 @@ test('Tom Select loads paginated options through real Naja requests', {timeout: 
 });
 
 test('real Naja success payload inserts text and removes visible overlays', async (t) => {
-	const {window, document, naja} = setupIntegration(t, ['FormExtension.js'], `
+	const {window, document, naja} = setupIntegration(t, ['form.js'], `
 		<textarea id="message">Hello world</textarea>
 		<div class="tooltip show"></div><div class="popover show"></div>
 	`);
@@ -124,7 +124,7 @@ test('real Naja success payload inserts text and removes visible overlays', asyn
 
 test('real Summernote editing synchronizes form values and initializes snippet editors', {timeout: 5000}, async (t) => {
 	const {window, document, naja} = setupIntegration(t, [
-		'FormTextareaExtension.js', 'FormDirtyExtension.js',
+		'form-summernote.js', 'form-dirty.js',
 	], `
 		<form data-check-dirty="true">
 			<textarea name="message" class="summernote" placeholder="Write a message"><p>Initial</p></textarea>
