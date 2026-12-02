@@ -29,7 +29,10 @@ class FormTextareaExtension
 			disableDragAndDrop: true,
 			inheritPlaceholder: true,
 			callbacks: {
-				onChange: (code) => $(this).val(code),
+				onChange: function(code) {
+					$(this).val(code);
+					this.dispatchEvent(new Event('input', {bubbles: true}));
+				},
 			},
 
 			toolbar:

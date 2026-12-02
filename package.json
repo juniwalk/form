@@ -2,6 +2,10 @@
 	"name": "@juniwalk/form",
 	"private": true,
 
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+	},
+
 	"files": [
 		"assets/"
 	],
@@ -13,7 +17,10 @@
 	},
 
 	"devDependencies": {
-		"jsdom": "^26.1.0"
+		"@napi-rs/canvas": "^1.2.1",
+		"jquery": "^3.8.0",
+		"jsdom": "^31.0.1",
+		"summernote": "^0.9.1"
 	},
 
 	"scripts": {
