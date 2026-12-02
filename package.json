@@ -2,6 +2,10 @@
 	"name": "@juniwalk/form",
 	"private": true,
 
+	"files": [
+		"assets/"
+	],
+
 	"devDependencies": {
 		"jsdom": "^26.1.0"
 	},
