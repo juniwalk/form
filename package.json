@@ -6,6 +6,12 @@
 		"assets/"
 	],
 
+	"dependencies": {
+		"naja": "^3.3.3",
+		"nette-forms": "^3.5.4",
+		"tom-select": "^2.7.0"
+	},
+
 	"devDependencies": {
 		"jsdom": "^26.1.0"
 	},
